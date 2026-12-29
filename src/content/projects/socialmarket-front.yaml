@@ -1,0 +1,13 @@
+title: Socialmarket
+description: >-
+  Frontend Vue 3 da plataforma de venda e entrega: Pinia, Tailwind CSS e Axios.
+  Deploy em produção; código em socialmarket-front no GitHub.
+url: https://socialmarket.iza.dev.br/
+github: https://github.com/izaelgs/socialmarket-front
+tags:
+  - Vue
+  - Pinia
+  - Tailwind CSS
+featured: true
+status: active
+order: 2

@@ -1,0 +1,11 @@
+title: Programa de fidelidade — API
+description: >-
+  Backend TypeScript/Node.js para programa de fidelidade — complementa o app
+  mobile no repositório clubbonus-backend (GitHub público).
+github: https://github.com/izaelgs/clubbonus-backend
+tags:
+  - TypeScript
+  - Node.js
+featured: false
+status: active
+order: 6

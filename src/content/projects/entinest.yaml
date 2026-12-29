@@ -1,0 +1,10 @@
+title: Entinest
+description: >-
+  Aplicação web em Vue.js — projeto público no GitHub (sem descrição formal na
+  API); evolução e stack detalhadas no repositório.
+github: https://github.com/izaelgs/entinest
+tags:
+  - Vue
+featured: false
+status: active
+order: 8

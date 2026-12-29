@@ -1,15 +1,13 @@
-title: Socialmarket
+title: Socialmarket API
 description: >-
-  Plataforma de interação entre parceiros, clientes e envolvidos no processo de
-  venda e entrega de produtos. Desenvolvida com Nest.js, TypeORM, MySQL, Vue.js,
-  GitHub Actions e AWS (EC2).
-url: https://socialmarket.iza.dev.br/
-github: https://github.com/izaelgs/socialmarket-front
+  Backend Nest.js com TypeORM e MySQL para a plataforma socialmarket — CI com
+  GitHub Actions e deploy em AWS (EC2). Repositório público socialmarket no GitHub.
+github: https://github.com/izaelgs/socialmarket
 tags:
   - Nest.js
-  - Vue
-  - AWS
   - TypeORM
-featured: true
+  - MySQL
+  - AWS
+featured: false
 status: active
 order: 1

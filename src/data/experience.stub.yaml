@@ -1,34 +1,67 @@
 # Fase 2 — conteúdo preparado; não exibido na home ainda.
-# Evitar nomes de clientes sob NDA; usar descrições genéricas de domínio.
+# Sem nomes de contratantes, plataformas identificáveis ou marcas sob NDA.
 
 about:
   summary: >-
-    Desenvolvedor full stack com foco em APIs robustas, integrações de pagamento
-    e sistemas fiscais/contábeis para escritórios e foodtech.
+    Desenvolvedor full stack com foco em APIs robustas, integrações de pagamento,
+    mensageria e sistemas fiscais/contábeis. Atuação em domínios foodtech,
+    PDV/delivery e automação fiscal — descritos sempre de forma genérica.
 
-education:
-  - institution: Super Estágios
-    role: Estágio / experiência acadêmica
-    note: >-
-      Trajetória registrada na plataforma Super Estágios; detalhes a expandir na
-      Fase 2.
+  highlights:
+    - APIs REST e integrações com gateways de pagamento e serviços fiscais
+    - Frontends em Vue e React; backends em Nest.js, Laravel e PHP
+    - Tempo real (WebSockets), filas e deploy em nuvem (AWS)
+    - Projetos freelance e estágio acadêmico em desenvolvimento web
 
-freelance:
-  - platform: Workana
-    rating: 5.0
-    note: Avaliação máxima na plataforma; projetos sob demanda.
+experience:
+  - id: internship-web
+    type: internship
+    title: Estágio em desenvolvimento web
+    organization_label: Programa acadêmico de estágio
+    period: null
+    location: Espírito Santo, Brasil
+    summary: >-
+      Experiência formativa em desenvolvimento web; cronologia, instituição e
+      entregas detalhadas serão publicadas na Fase 2 sem identificar empregadores
+      ou plataformas intermediárias.
+
+  - id: freelance-tech
+    type: freelance
+    title: Projetos freelance em TI e programação
+    period: null
+    summary: >-
+      Desenvolvimento sob demanda (APIs, integrações, front-end e manutenção).
+      Avaliação máxima em marketplace de freelancers; textos de avaliação sem
+      nomes de contratantes na versão pública do site.
 
 professional_domains:
-  - label: Projetos profissionais — foodtech
+  - label: Projetos profissionais — foodtech e PDV
     stacks: [Nest.js, Vue, React, Laravel, PostgreSQL, Redis, AWS]
     description: >-
-      PDV, delivery, pagamentos e operações de restaurante (sem citar marcas de
-      clientes).
+      PDV, delivery, pagamentos e operações de restaurante; sem citar marcas ou
+      contratantes.
+
   - label: Projetos profissionais — fiscal e contabilidade
     stacks: [Nest.js, TypeScript, PHP, Laravel, integrações governo]
     description: >-
       NFS-e, obrigações acessórias e integrações com serviços fiscais (Integra
-      Contador / PGDAS-D etc.).
+      Contador, PGDAS-D e equivalentes).
+
+education:
+  - id: academic-internship
+    label: Estágio em desenvolvimento web
+    note: >-
+      Vinculado à formação acadêmica; detalhes institucionais na Fase 2, sem
+      nome de agência ou empresa contratante.
+
+freelance_public:
+  - label: Marketplace de freelancers
+    rating: 5.0
+    note: >-
+      Projetos entregues com nota máxima; avaliações exibidas sem nomes de quem
+      contratou.
+
+certifications: []
 
 core_stacks:
   - Nest.js

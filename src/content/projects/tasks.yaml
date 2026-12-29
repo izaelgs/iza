@@ -1,0 +1,11 @@
+title: Gestão de tarefas
+description: >-
+  Aplicação de gestão de tarefas em PHP/Laravel — repositório pinado no perfil
+  GitHub público.
+github: https://github.com/izaelgs/tasks
+tags:
+  - PHP
+  - Laravel
+featured: false
+status: discontinued
+order: 14

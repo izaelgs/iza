@@ -1,0 +1,12 @@
+title: WhatsApp Business API
+description: >-
+  Guia de implementação da WhatsApp Business API — referência pública para
+  integrações de mensageria (descrição do repositório no GitHub).
+github: https://github.com/izaelgs/whatsapp-integration
+tags:
+  - WhatsApp
+  - APIs
+  - Integrações
+featured: false
+status: active
+order: 9

@@ -1,0 +1,12 @@
+title: WhatsApp API (fork Evolution Lite)
+description: >-
+  Fork de referência de evolution-foundation/evolution-api-lite — TypeScript
+  para integrações de mensageria; não é o projeto upstream original.
+github: https://github.com/izaelgs/evolution-api-lite
+tags:
+  - TypeScript
+  - WhatsApp
+  - Fork
+featured: false
+status: active
+order: 15

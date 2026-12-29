@@ -1,7 +1,7 @@
 title: Web Chat
 description: >-
-  Comunicação em tempo real com Laravel Jetstream, Laravel WebSockets e Tailwind
-  CSS.
+  Plataforma de comunicação em tempo real com Laravel Jetstream, Laravel
+  WebSockets e Tailwind CSS (descrição pública no GitHub).
 github: https://github.com/izaelgs/chat
 tags:
   - Laravel

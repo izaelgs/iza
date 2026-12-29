@@ -1,0 +1,12 @@
+title: Programa de fidelidade — app
+description: >-
+  Aplicativo mobile universal (Expo/React Native, TypeScript) para programa de
+  fidelidade — repositório público clubbonus no GitHub.
+github: https://github.com/izaelgs/clubbonus
+tags:
+  - Expo
+  - React Native
+  - TypeScript
+featured: false
+status: active
+order: 7
