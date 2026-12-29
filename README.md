@@ -36,7 +36,22 @@ npm run preview
 
 ## Deploy
 
-Publique o conteúdo de `dist/` no host estático (ex.: CapRover, nginx, GitHub Pages). Configure o domínio `iza.dev.br` e certifique-se de que `public/og/default.png` seja substituído por uma imagem 1200×630 quando disponível.
+### Netlify (recomendado)
+
+O repositório inclui [`netlify.toml`](netlify.toml): build `npm run build`, publish `dist`, Node 20. Após push em `main`, o deploy contínuo deve rodar sozinho.
+
+No painel Netlify (**Site configuration → Build & deploy**), confira:
+
+- **Base directory:** vazio (raiz do repo)
+- **Build command:** `npm run build` (ou “Use `netlify.toml`”)
+- **Publish directory:** `dist`
+- **Branch to deploy:** `main`
+
+Domínio customizado `iza.dev.br` em **Domain management**; previews usam `*.netlify.app` com a mesma `dist/`.
+
+### Outros hosts
+
+Publique o conteúdo de `dist/` (CapRover, nginx, etc.). Configure o domínio `iza.dev.br` e certifique-se de que `public/og/default.png` seja substituído por uma imagem 1200×630 quando disponível.
 
 ## Branch de refactor
 

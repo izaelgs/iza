@@ -1,7 +1,11 @@
+/** URL canônica no build; local/dev usa iza.dev.br; na Netlify, `URL` espelha o host do deploy. */
+const siteUrl =
+  (typeof process !== 'undefined' && process.env.URL) || 'https://iza.dev.br';
+
 export const site = {
   name: 'Izael Gs',
   legalName: 'Izael Gonçalves da Silva',
-  url: 'https://iza.dev.br',
+  url: siteUrl,
   tagline:
     'Desenvolvedor Full Stack — Vue, React e Nest.js | Pagamentos, PIX e fiscal',
   description:

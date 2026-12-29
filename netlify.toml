@@ -1,0 +1,7 @@
+# Astro 5 static — https://docs.astro.build/en/guides/deploy/netlify/
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
