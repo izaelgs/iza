@@ -1,0 +1,11 @@
+title: Mini Store
+description: >-
+  Estudo de e-commerce com Laravel, Vue.js e API de pagamentos (PagSeguro).
+github: https://github.com/izaelgs/miniStore
+tags:
+  - Laravel
+  - Vue
+  - Pagamentos
+featured: false
+status: discontinued
+order: 12

@@ -1,1 +1,49 @@
-Ao decorrer da minha jornada acadêmica e profissional este repositório é atualizado de acordo com meu nível de conhecimento e experiência como desenvolvedor.
+# iza.dev.br — Portfólio
+
+Site estático em [Astro 5](https://astro.build) com Tailwind CSS v4. Produção: **https://iza.dev.br**.
+
+## Legado
+
+Os arquivos do site anterior (HTML + Tailwind 3) estão em [`legacy/`](legacy/). O branch `main` histórico continua versionando o legado até o merge do refactor.
+
+## Requisitos
+
+- Node.js 20+ (recomendado 22+)
+- npm
+
+## Desenvolvimento
+
+```bash
+npm install
+npm run dev
+```
+
+Abra http://localhost:4321
+
+## Build
+
+```bash
+npm run build
+```
+
+Saída em `dist/`.
+
+## Preview do build
+
+```bash
+npm run preview
+```
+
+## Deploy
+
+Publique o conteúdo de `dist/` no host estático (ex.: CapRover, nginx, GitHub Pages). Configure o domínio `iza.dev.br` e certifique-se de que `public/og/default.png` seja substituído por uma imagem 1200×630 quando disponível.
+
+## Branch de refactor
+
+Trabalho Astro: `refactor/astro`
+
+## Fase 2 (planejado)
+
+- Seções **Sobre** e **Experiência** a partir de [`src/data/experience.stub.yaml`](src/data/experience.stub.yaml)
+- Animações e identidade visual alinhadas à paleta em `legacy/index cores.txt`
+- i18n (PT primário, EN opcional)

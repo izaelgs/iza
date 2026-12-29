@@ -1,0 +1,11 @@
+title: Target Manager
+description: >-
+  Gestão de metas e objetivos com classificação por prioridade, custo, retorno,
+  prazo e urgência calculados automaticamente.
+github: https://github.com/izaelgs/targetManager
+tags:
+  - Laravel
+  - Vue
+featured: false
+status: discontinued
+order: 11

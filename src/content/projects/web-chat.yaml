@@ -1,0 +1,12 @@
+title: Web Chat
+description: >-
+  Comunicação em tempo real com Laravel Jetstream, Laravel WebSockets e Tailwind
+  CSS.
+github: https://github.com/izaelgs/chat
+tags:
+  - Laravel
+  - WebSockets
+  - Tailwind CSS
+featured: false
+status: discontinued
+order: 10

@@ -1,0 +1,42 @@
+# Fase 2 — conteúdo preparado; não exibido na home ainda.
+# Evitar nomes de clientes sob NDA; usar descrições genéricas de domínio.
+
+about:
+  summary: >-
+    Desenvolvedor full stack com foco em APIs robustas, integrações de pagamento
+    e sistemas fiscais/contábeis para escritórios e foodtech.
+
+education:
+  - institution: Super Estágios
+    role: Estágio / experiência acadêmica
+    note: >-
+      Trajetória registrada na plataforma Super Estágios; detalhes a expandir na
+      Fase 2.
+
+freelance:
+  - platform: Workana
+    rating: 5.0
+    note: Avaliação máxima na plataforma; projetos sob demanda.
+
+professional_domains:
+  - label: Projetos profissionais — foodtech
+    stacks: [Nest.js, Vue, React, Laravel, PostgreSQL, Redis, AWS]
+    description: >-
+      PDV, delivery, pagamentos e operações de restaurante (sem citar marcas de
+      clientes).
+  - label: Projetos profissionais — fiscal e contabilidade
+    stacks: [Nest.js, TypeScript, PHP, Laravel, integrações governo]
+    description: >-
+      NFS-e, obrigações acessórias e integrações com serviços fiscais (Integra
+      Contador / PGDAS-D etc.).
+
+core_stacks:
+  - Nest.js
+  - Laravel
+  - Vue
+  - React
+  - AWS
+  - PHP
+  - TypeScript
+  - PostgreSQL
+  - Docker

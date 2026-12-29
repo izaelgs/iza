@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const featured = allProjects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+const secondary = allProjects
+  .filter((p) => !p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="projetos" class="mx-auto max-w-5xl px-4 py-16" aria-labelledby="projects-heading">
+  <h2 id="projects-heading" class="mb-8 text-center text-3xl font-bold">Projetos</h2>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    {
+      featured.map((project) => (
+        <article class="flex flex-col rounded-xl border border-accent/40 bg-white/5 p-5 text-left">
+          <h3 class="mb-2 text-xl font-semibold text-accent">{project.data.title}</h3>
+          <p class="mb-4 flex-grow text-sm text-white/75">{project.data.description}</p>
+          <ul class="mb-4 flex flex-wrap gap-2">
+            {project.data.tags.map((tag) => (
+              <li class="rounded-full bg-surface px-2 py-0.5 text-xs text-white/70 ring-1 ring-white/10">
+                {tag}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-auto flex items-center justify-between gap-4 text-sm">
+            {project.data.url ? (
+              <a
+                href={project.data.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-accent hover:underline"
+              >
+                Acessar
+              </a>
+            ) : (
+              <span />
+            )}
+            {project.data.github && (
+              <a
+                href={project.data.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-white/80 hover:text-accent"
+                aria-label={`Repositório ${project.data.title} no GitHub`}
+              >
+                GitHub →
+              </a>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  {
+    secondary.length > 0 && (
+      <>
+        <h3 class="mb-4 mt-12 text-center text-xl font-semibold text-white/80">
+          Outros projetos
+        </h3>
+        <div class="grid gap-4 opacity-90 md:grid-cols-3">
+          {secondary.map((project) => (
+            <article class="flex flex-col rounded-xl border border-white/15 bg-white/5 p-4 text-left">
+              <h4 class="mb-2 font-semibold">{project.data.title}</h4>
+              <p class="mb-3 flex-grow text-sm text-white/65">{project.data.description}</p>
+              <div class="flex items-center justify-between text-sm">
+                {project.data.status === 'discontinued' ? (
+                  <span class="text-white/45">Descontinuado</span>
+                ) : (
+                  <span />
+                )}
+                {project.data.github && (
+                  <a
+                    href={project.data.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-accent hover:underline"
+                  >
+                    GitHub
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </>
+    )
+  }
+</section>

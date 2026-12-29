@@ -1,0 +1,13 @@
+title: Meu Portfolio
+description: >-
+  Plataforma de geração de portfólios profissionais com IA. Next.js, Tailwind
+  CSS e integração OpenAI para conteúdo dinâmico.
+url: https://meuportfolio.iza.dev.br/
+github: https://github.com/izaelgs/meuportfolio
+tags:
+  - Next.js
+  - Tailwind CSS
+  - OpenAI
+featured: true
+status: active
+order: 2

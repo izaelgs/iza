@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = `${site.name} | Desenvolvedor Full Stack`,
+  description = site.description,
+  canonicalPath = '/',
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, site.url).href;
+const ogImage = new URL(site.ogImage, site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.legalName,
+  alternateName: site.name,
+  jobTitle: 'Desenvolvedor Full Stack',
+  url: site.url,
+  email: `mailto:${site.email}`,
+  sameAs: [site.github, site.linkedin, site.twitter, site.instagram],
+  knowsAbout: [
+    'Nest.js',
+    'Laravel',
+    'Vue',
+    'React',
+    'AWS',
+    'PHP',
+    'TypeScript',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="desenvolvedor full stack, nest.js, laravel, vue, react, aws, typescript, pagamentos, fiscal"
+    />
+    <meta name="author" content={site.legalName} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0a0d38" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="pt_BR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonical} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}
+    ></script>
+    <script is:inline define:vars={{ gaId: site.gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', gaId);
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <slot />
+  </body>
+</html>

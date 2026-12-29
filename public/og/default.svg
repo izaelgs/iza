@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Izael Gs — Desenvolvedor Full Stack">
+  <rect width="1200" height="630" fill="#0A0D38"/>
+  <text x="600" y="280" fill="#FB923C" font-family="Segoe UI, system-ui, sans-serif" font-size="64" font-weight="700" text-anchor="middle">Izael Gs</text>
+  <text x="600" y="360" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="28" text-anchor="middle" opacity="0.85">Full Stack — Vue, React, Nest.js</text>
+  <text x="600" y="420" fill="#38FF71" font-family="Segoe UI, system-ui, sans-serif" font-size="22" text-anchor="middle" opacity="0.7">iza.dev.br</text>
+</svg>
