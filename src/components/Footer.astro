@@ -49,6 +49,12 @@ const links = [
         © {year} {site.name}
       </p>
       <p class="mt-1 text-xs text-text-muted">{site.legalName}</p>
+      <p class="mt-4 max-w-md text-xs leading-relaxed text-text-muted md:ml-auto">
+        {site.billing.footerLine}
+      </p>
+      <p class="mt-1 max-w-md text-xs text-text-muted md:ml-auto">
+        {site.billing.disclaimer}
+      </p>
     </address>
   </div>
 </footer>

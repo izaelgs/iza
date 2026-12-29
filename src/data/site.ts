@@ -5,6 +5,14 @@ const siteUrl =
 export const site = {
   name: 'IZAEL GS',
   legalName: 'Izael Gonçalves da Silva',
+  legalEntityTradeName: 'IGS Soluções de Software',
+  cnpj: '55.770.783/0001-84',
+  billing: {
+    footerLine:
+      'Serviços faturados por IGS Soluções de Software · CNPJ 55.770.783/0001-84 · NFS-e de desenvolvimento conforme combinarmos.',
+    disclaimer:
+      'Descrição de como presto e faturamento meus serviços; não constitui consultoria fiscal.',
+  },
   url: siteUrl,
   tagline:
     'Full Stack — Vue, React e Nest.js · pagamentos, PIX e integrações fiscais',
