@@ -1,7 +1,9 @@
 # Astro 5 static — https://docs.astro.build/en/guides/deploy/netlify/
 [build]
-  command = "npm run build"
+  command = "npm ci && npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "20"
+  # Tailwind é necessário no build; evita `npm ci --omit=dev` no painel ou em hooks.
+  NPM_CONFIG_PRODUCTION = "false"

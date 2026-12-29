@@ -8,13 +8,16 @@
     "build": "astro build",
     "preview": "astro preview"
   },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
+    "@tailwindcss/vite": "^4.1.0",
     "astro": "^5.16.0",
+    "tailwindcss": "^4.1.0",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.0",
-    "tailwindcss": "^4.1.0",
     "typescript": "^5.9.0"
   }
 }
