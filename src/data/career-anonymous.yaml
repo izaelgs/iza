@@ -1,0 +1,110 @@
+# Anonimizado (NDA): sem nomes de contratantes ou marcas identificáveis.
+
+professional_summary: |
+  Sou desenvolvedor full stack e atuo há anos em produtos B2B e B2C — em squads remotas,
+  times enxutos e contratos freelance. O trabalho gira em torno de APIs e backoffice,
+  integração com adquirentes, bancos e gateways, obrigações fiscais brasileiras, apps
+  móveis, apps desktop voltados ao dispositivo (Electron/Tauri) e provisionamento seguro
+  em campo.
+
+  No dia a dia, pego frentes de ponta a ponta: NFS-e e adequação à reforma tributária (RTC),
+  filas e workers em Docker, apps React Native em produção, PDV e terminais presenciais com
+  TEF e maquininhas (Getnet, Stone, Rede, PagBank, Cielo), PIX e cobrança, APIs Itaú e Bradesco,
+  servidores MCP em fluxos com agentes de IA e notificação automatizada via WhatsApp.
+
+  Costumo fechar o ciclo — do desenho dos endpoints ao deploy — com TypeScript/Nest.js,
+  Laravel/PHP, Vue e React, PostgreSQL, Redis e filas Bull. Busco código auditável,
+  resiliente e alinhado a regras regulatórias, sem expor dado sensível na camada pública.
+
+integration_capabilities:
+  - id: pdv-tef-terminals
+    label: PDV, TEF e maquininhas
+    description: >-
+      Cardápio digital, pedidos, operação em balcão e salão; impressão local e captura de cartão via TEF;
+      adquirentes e POS (Getnet, Stone, Rede, PagBank, Cielo) no balcão e em campo.
+
+  - id: fiscal-contabil
+    label: NFS-e, fiscal e contabilidade
+    description: >-
+      Emissão municipal e federal, PGDAS-D, Integra Contador e rotinas de conformidade;
+      serviços dedicados à nota de serviço e à adaptação à RTC.
+
+  - id: payments-pix-banks
+    label: Pagamentos, PIX e bancos
+    description: >-
+      Cobrança, conciliação e gateways; PIX em checkout, assinatura e venda avulsa;
+      APIs bancárias (Itaú, Bradesco) para boleto, extrato e arquivo de retorno.
+
+  - id: messaging-automation
+    label: WhatsApp e mensageria
+    description: >-
+      Envio em fila, templates e webhooks para notificação e atendimento, com persistência
+      e métricas para não perder mensagem no caminho.
+
+  - id: mobile-admin
+    label: Apps móveis e painéis administrativos
+    description: >-
+      React Native (iOS/Android), reconhecimento facial e operação em campo; provisionamento
+      seguro de dispositivos; backoffice multi-tenant em Vue/React, release em loja e i18n.
+
+  - id: mcp-ai-agents
+    label: MCP e agentes de IA
+    description: >-
+      Servidores Model Context Protocol, ferramentas para IDEs e automação, skills
+      reutilizáveis e tarefas assistidas por LLM sem abrir mão de controle humano.
+
+  - id: web-portals-integrations
+    label: Portais, CRM e mídia
+    description: >-
+      Portais de anúncios, CRM leve e conectores de campanha para captação e follow-up
+      de leads.
+
+  - id: academic-factory
+    label: Acadêmico e templates institucionais
+    description: >-
+      Sites e bases reutilizáveis em contexto de fábrica de software universitária.
+
+typical_responsibilities:
+  - Modelar e implementar APIs REST (Nest.js, Laravel) com autenticação, multi-tenant e validação de domínio
+  - Evoluir serviços de NFS-e, regras RTC e integrações com órgãos e contabilidade
+  - Integrar PIX, gateways e adquirentes (Getnet, Stone, Rede, PagBank, Cielo) em checkout, assinatura e conciliação
+  - Conectar APIs bancárias (Itaú, Bradesco) para cobrança, extrato e retorno
+  - Implementar TEF e fluxos de maquininha em PDV, apps em dispositivo dedicado e operações presenciais
+  - Desenvolver e manter apps React Native (iOS/Android) e telas administrativas em Vue/React
+  - Configurar Docker, pipelines e ambientes em nuvem (AWS) para APIs e workers
+  - Operar filas Redis/Bull para processamento assíncrono, webhooks e notificações
+  - Adaptar APIs de WhatsApp com retentativa, persistência e observabilidade
+  - Configurar servidores MCP e expor APIs internas a fluxos de agentes em IDEs e automações
+  - Refatorar legado PHP/Laravel e modularizar domínios fiscais sem parar produção
+  - Documentar contratos de API, variáveis de ambiente e fluxos críticos para handoff de squad
+
+engagement_models:
+  - id: squad-remote
+    label: Squad remota em vários produtos
+    description: >-
+      Atuação contínua em API, front, mobile e workers, com entrega direta no código
+      dos times parceiros.
+
+  - id: freelance-end-to-end
+    label: Freelance ponta a ponta
+    description: >-
+      Escopo fechado ou recorrente cobrindo backend, frontend e deploy, com entregas
+      iterativas e nota máxima em marketplaces de freelancers.
+
+  - id: ms-ownership
+    label: Responsável por um serviço
+    description: >-
+      Um microsserviço fiscal ou de integração de ponta a ponta — schema, deploy e
+      monitoramento.
+
+  - id: mobile-feature
+    label: Features mobile e releases de loja
+    description: >-
+      Correções, internacionalização e dependências nativas em apps publicados para lojas
+      iOS e Android.
+
+  - id: integration-specialist
+    label: Especialista em integrações
+    description: >-
+      ERP, mensageria, pagamento e provedores externos com contrato estável, retentativa
+      e tratamento de falha explícito.

@@ -70,13 +70,15 @@ export const skillCategories: {
   },
   {
     id: 'dominios',
-    label: 'Domínios',
+    label: 'Integrações',
     skills: [
-      { name: 'Pagamentos' },
-      { name: 'Integrações fiscais' },
+      { name: 'PIX e gateways' },
+      { name: 'TEF e maquininhas' },
+      { name: 'APIs bancárias' },
       { name: 'NF-e / NFS-e' },
-      { name: 'Foodtech' },
-      { name: 'E-commerce' },
+      { name: 'WhatsApp APIs' },
+      { name: 'MCP' },
+      { name: 'Agentes de IA' },
     ],
   },
 ];

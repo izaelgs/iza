@@ -3,9 +3,9 @@ export const site = {
   legalName: 'Izael Gonçalves da Silva',
   url: 'https://iza.dev.br',
   tagline:
-    'Desenvolvedor Full Stack — Vue, React e Nest.js | Pagamentos, foodtech e fiscal',
+    'Desenvolvedor Full Stack — Vue, React e Nest.js | Pagamentos, PIX e fiscal',
   description:
-    'Desenvolvedor Full Stack especializado em Nest.js, Laravel, Vue e React. Soluções escaláveis em pagamentos, foodtech e sistemas fiscais.',
+    'Desenvolvedor Full Stack especializado em Nest.js, Laravel, Vue e React. Integrações de pagamento, PIX, TEF, NFS-e e APIs bancárias.',
   email: 'izael.dev@gmail.com',
   whatsapp: '5527997907352',
   whatsappDisplay: '+55 (27) 99790-7352',

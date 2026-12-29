@@ -1,0 +1,14 @@
+title: MCP e integração com agentes de IA
+description: >-
+  Model Context Protocol (MCP): servidores de ferramentas, conexão de APIs e
+  automações a agentes em IDEs, skills reutilizáveis e orquestração de fluxos
+  de desenvolvimento assistido por IA — sem expor dados de terceiros na camada pública.
+url: https://modelcontextprotocol.io/
+tags:
+  - MCP
+  - Agentes de IA
+  - Automação
+  - Integrações
+featured: true
+status: active
+order: 5

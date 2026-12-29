@@ -4,8 +4,8 @@
 about:
   summary: >-
     Desenvolvedor full stack com foco em APIs robustas, integrações de pagamento,
-    mensageria e sistemas fiscais/contábeis. Atuação em domínios foodtech,
-    PDV/delivery e automação fiscal — descritos sempre de forma genérica.
+    mensageria e sistemas fiscais/contábeis. Atuação em PDV/TEF, PIX, gateways
+    e automação fiscal — descritos sempre de forma genérica.
 
   highlights:
     - APIs REST e integrações com gateways de pagamento e serviços fiscais
@@ -30,15 +30,15 @@ experience:
     title: Projetos freelance em TI e programação
     period: null
     summary: >-
-      Desenvolvimento sob demanda (APIs, integrações, front-end e manutenção).
-      Avaliação máxima em marketplace de freelancers; textos de avaliação sem
-      nomes de contratantes na versão pública do site.
+      Desenvolvimento sob demanda — APIs, integrações, front-end e manutenção.
+      Projetos entregues com nota máxima em marketplace de freelancers; avaliações
+      publicadas sem identificar quem contratou.
 
 professional_domains:
-  - label: Projetos profissionais — foodtech e PDV
+  - label: Projetos profissionais — PDV, TEF e pagamentos
     stacks: [Nest.js, Vue, React, Laravel, PostgreSQL, Redis, AWS]
     description: >-
-      PDV, delivery, pagamentos e operações de restaurante; sem citar marcas ou
+      PDV, apps móveis e desktop em dispositivo, TEF, maquininhas e gateways de pagamento; sem citar marcas ou
       contratantes.
 
   - label: Projetos profissionais — fiscal e contabilidade

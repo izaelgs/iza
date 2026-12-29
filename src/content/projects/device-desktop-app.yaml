@@ -1,0 +1,12 @@
+title: App desktop para dispositivo (Vue + Electron)
+description: >-
+  Interface desktop touchscreen com Vue 3 e Electron para uso em máquina dedicada —
+  repositório público MIT no GitHub; sem vínculo a produto comercial específico.
+github: https://github.com/izaelgs/totem-touch-desktop
+tags:
+  - Vue
+  - Electron
+  - Desktop
+featured: false
+status: discontinued
+order: 4
