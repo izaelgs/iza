@@ -1,20 +1,307 @@
+/*
+ * IZAEL GS — mini brand guide (source of truth)
+ *
+ * Palette
+ *   --color-bg              #050505
+ *   --color-surface         #0c0c0c
+ *   --color-surface-raised  #121212
+ *   --color-accent          #f97316
+ *   --color-accent-hover    #fb923c
+ *   --color-accent-muted    #ea580c
+ *   --color-accent-soft     #fdba74
+ *   --color-text-primary    #f5f5f5
+ *   --color-text-secondary  #a3a3a3
+ *   --color-text-muted      #6b7280
+ *   --color-border          rgba(255, 255, 255, 0.08)
+ *   --color-border-strong   rgba(255, 255, 255, 0.14)
+ *   --color-border-accent   rgba(249, 115, 22, 0.4)
+ *
+ * Typography roles
+ *   --font-sans     IBM Plex Sans — body, UI, nav
+ *   --font-mono     JetBrains Mono — prompts, labels, tags
+ *   --font-display  Outfit — “IZAEL GS” wordmark & hero only
+ */
+
 @import "tailwindcss";
 
-@theme {
-  --color-surface: #0a0d38;
-  --color-accent: #fb923c;
+:root {
+  --color-bg: #050505;
+  --color-surface: #0c0c0c;
+  --color-surface-raised: #121212;
+  --color-accent: #f97316;
+  --color-accent-hover: #fb923c;
   --color-accent-muted: #ea580c;
-  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --color-accent-soft: #fdba74;
+  --color-accent-subtle: rgba(249, 115, 22, 0.12);
+  --color-accent-glow: rgba(249, 115, 22, 0.25);
+
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+  --color-text-muted: #6b7280;
+  --color-text-on-accent: #050505;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-border-accent: rgba(249, 115, 22, 0.4);
+  --color-focus-ring: var(--color-accent-hover);
+
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Outfit", var(--font-sans);
+
+  --space-section-y: 4rem;
+  --space-section-y-lg: 5rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  --border-width: 1px;
+
+  --layout-max: 64rem;
+  --header-height: 3.5rem;
+
+  --hero-overlay: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.92) 0%,
+    rgba(5, 5, 5, 0.78) 45%,
+    rgba(5, 5, 5, 0.95) 100%
+  );
+  --hero-accent-wash: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    var(--color-accent-glow) 0%,
+    transparent 70%
+  );
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-muted: var(--color-accent-muted);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-accent-subtle: var(--color-accent-subtle);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-on-accent: var(--color-text-on-accent);
+
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-accent: var(--color-border-accent);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
 }
 
 body {
-  @apply bg-surface text-white font-sans antialiased;
+  @apply min-h-screen bg-bg font-sans text-text-primary antialiased;
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+}
+
+::selection {
+  background: var(--color-accent-subtle);
+  color: var(--color-text-primary);
 }
 
 .skip-link {
-  @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-surface;
+  @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50;
+  @apply rounded-md px-4 py-2 font-medium;
+  background: var(--color-text-primary);
+  color: var(--color-bg);
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ——— Primitives ——— */
+
+.section-shell {
+  @apply mx-auto max-w-5xl px-4;
+  max-width: var(--layout-max);
+}
+
+.section-pad {
+  padding-top: var(--space-section-y);
+  padding-bottom: var(--space-section-y);
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-top: var(--space-section-y-lg);
+    padding-bottom: var(--space-section-y-lg);
+  }
+}
+
+.section-eyebrow {
+  @apply mb-2 text-center font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent;
+}
+
+.section-title {
+  @apply mb-3 text-center font-sans text-3xl font-semibold tracking-tight text-text-primary md:text-4xl;
+}
+
+.section-lead {
+  @apply mx-auto mb-10 max-w-2xl text-center text-base leading-relaxed text-text-secondary;
+}
+
+.panel {
+  border: var(--border-width) solid var(--color-border);
+  @apply rounded-xl bg-surface-raised/80;
+}
+
+.panel-accent {
+  border: var(--border-width) solid var(--color-border-accent);
+  @apply rounded-xl bg-accent-subtle/30;
+}
+
+.wordmark {
+  @apply font-display text-sm font-bold uppercase tracking-[0.18em] text-text-primary;
+}
+
+.prompt-line {
+  @apply font-mono text-sm text-text-muted;
+}
+
+.prompt-line::before {
+  content: ">_ ";
+  @apply text-accent;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm font-semibold transition;
+  border: var(--border-width) solid var(--color-accent-muted);
+  color: var(--color-text-primary);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.link-nav {
+  @apply rounded-md px-2 py-1 text-sm font-medium text-text-secondary transition;
+}
+
+.link-nav:hover {
+  color: var(--color-accent-hover);
+}
+
+.link-nav:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.link-muted {
+  @apply text-text-secondary transition;
+}
+
+.link-muted:hover {
+  color: var(--color-accent-hover);
+}
+
+.tag-pill {
+  @apply rounded-full px-2.5 py-0.5 font-mono text-xs text-text-secondary;
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-bg);
+}
+
+/* Hero */
+.hero {
+  @apply relative isolate flex min-h-[78vh] flex-col items-center justify-center overflow-hidden px-4 pt-24 text-center;
+}
+
+.hero__media {
+  @apply pointer-events-none absolute inset-0 -z-20;
+  background-image: url("/images/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__overlay {
+  @apply absolute inset-0 -z-10;
+  background: var(--hero-overlay), var(--hero-accent-wash);
+}
+
+.hero__cursor {
+  @apply ml-0.5 inline-block font-mono font-normal text-accent;
+  animation: cursor-blink 1.1s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Skills tabs */
+[data-skills-tabs] [role="tab"] {
+  @apply rounded-full px-4 py-2 text-sm font-medium transition;
+  border: var(--border-width) solid transparent;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-raised);
+}
+
+[data-skills-tabs] [role="tab"]:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+[data-skills-tabs] [role="tab"][aria-selected="true"] {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  border-color: var(--color-accent);
+}
+
+[data-skills-tabs] [role="tab"]:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.skill-chip {
+  @apply rounded-lg px-3 py-4 text-center text-sm font-medium text-text-primary;
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-bg);
+}
+
+/* Site header */
+.site-header {
+  @apply fixed inset-x-0 top-0 z-40 backdrop-blur-md;
+  height: var(--header-height);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+}
+
+.site-header__inner {
+  @apply mx-auto flex h-full max-w-5xl items-center justify-between gap-4 px-4;
+  max-width: var(--layout-max);
 }

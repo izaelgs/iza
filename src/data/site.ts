@@ -3,13 +3,13 @@ const siteUrl =
   (typeof process !== 'undefined' && process.env.URL) || 'https://iza.dev.br';
 
 export const site = {
-  name: 'Izael Gs',
+  name: 'IZAEL GS',
   legalName: 'Izael Gonçalves da Silva',
   url: siteUrl,
   tagline:
-    'Desenvolvedor Full Stack — Vue, React e Nest.js | Pagamentos, PIX e fiscal',
+    'Full Stack — Vue, React e Nest.js · pagamentos, PIX e integrações fiscais',
   description:
-    'Desenvolvedor Full Stack especializado em Nest.js, Laravel, Vue e React. Integrações de pagamento, PIX, TEF, NFS-e e APIs bancárias.',
+    'IZAEL GS — desenvolvimento Full Stack com Nest.js, Laravel, Vue e React. Integrações de pagamento, PIX, TEF, NFS-e e APIs bancárias.',
   email: 'izael.dev@gmail.com',
   whatsapp: '5527997907352',
   whatsappDisplay: '+55 (27) 99790-7352',

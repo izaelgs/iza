@@ -1,4 +1,13 @@
 ---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/outfit/700.css';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -50,9 +59,9 @@ const jsonLd = {
       name="keywords"
       content="desenvolvedor full stack, nest.js, laravel, vue, react, aws, typescript, pagamentos, fiscal"
     />
-    <meta name="author" content={site.legalName} />
+    <meta name="author" content={site.name} />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0a0d38" />
+    <meta name="theme-color" content="#050505" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
@@ -83,7 +92,7 @@ const jsonLd = {
       gtag('config', gaId);
     </script>
   </head>
-  <body class="min-h-screen">
+  <body>
     <slot />
   </body>
 </html>

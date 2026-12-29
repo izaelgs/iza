@@ -11,29 +11,36 @@ const summaryParagraphs = professional_summary
   .filter(Boolean);
 ---
 
-<section id="trajetoria" class="mx-auto max-w-5xl px-4 py-16" aria-labelledby="career-heading">
-  <h2 id="career-heading" class="mb-2 text-center text-3xl font-bold">Atuação profissional</h2>
-  <p class="mx-auto mb-10 max-w-2xl text-center text-sm text-white/60">
+<section
+  id="trajetoria"
+  class="section-shell section-pad border-t border-border"
+  aria-labelledby="career-heading"
+>
+  <p class="section-eyebrow">trajectory</p>
+  <h2 id="career-heading" class="section-title">Atuação profissional</h2>
+  <p class="section-lead text-sm">
     Por acordo de confidencialidade, não cito nomes de clientes ou marcas. O que aparece
     aqui são tipos de integração e entrega que assumo no dia a dia.
   </p>
 
-  <div class="mb-12 space-y-4 rounded-xl border border-white/10 bg-white/5 p-6 sm:p-8">
+  <div class="panel mb-12 space-y-4 p-6 sm:p-8">
     {
       summaryParagraphs.map((paragraph) => (
-        <p class="text-base leading-relaxed text-white/85">{paragraph}</p>
+        <p class="text-base leading-relaxed text-text-primary">{paragraph}</p>
       ))
     }
   </div>
 
   <div class="mb-12">
-    <h3 class="mb-4 text-xl font-semibold text-white/95">Integrações e entregas</h3>
+    <h3 class="prompt-line mb-5 text-left text-base text-text-primary">
+      integrations --capabilities
+    </h3>
     <ul class="grid gap-4 sm:grid-cols-2">
       {
         integration_capabilities.map((domain) => (
-          <li class="rounded-xl border border-white/10 bg-surface/40 p-5 ring-1 ring-white/5">
-            <h4 class="mb-2 font-semibold text-accent">{domain.label}</h4>
-            <p class="text-sm leading-relaxed text-white/75">{domain.description}</p>
+          <li class="panel p-5">
+            <h4 class="mb-2 font-mono text-sm font-semibold text-accent">{domain.label}</h4>
+            <p class="text-sm leading-relaxed text-text-secondary">{domain.description}</p>
           </li>
         ))
       }
@@ -41,12 +48,14 @@ const summaryParagraphs = professional_summary
   </div>
 
   <div class="mb-12">
-    <h3 class="mb-4 text-xl font-semibold text-white/95">Responsabilidades típicas</h3>
+    <h3 class="mb-4 font-sans text-xl font-semibold text-text-primary">Responsabilidades típicas</h3>
     <ul class="grid gap-2 sm:grid-cols-2">
       {
         typical_responsibilities.map((item) => (
-          <li class="flex gap-2 text-sm text-white/80">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+          <li class="flex gap-3 text-sm text-text-secondary">
+            <span class="mt-2 font-mono text-xs text-accent" aria-hidden="true">
+              ▸
+            </span>
             <span>{item}</span>
           </li>
         ))
@@ -55,13 +64,13 @@ const summaryParagraphs = professional_summary
   </div>
 
   <div>
-    <h3 class="mb-4 text-xl font-semibold text-white/95">Modelos de engajamento</h3>
+    <h3 class="mb-4 font-sans text-xl font-semibold text-text-primary">Modelos de engajamento</h3>
     <ul class="grid gap-4 md:grid-cols-2">
       {
         engagement_models.map((model) => (
-          <li class="rounded-lg border border-white/10 bg-white/5 px-4 py-3">
-            <p class="font-medium text-white/90">{model.label}</p>
-            <p class="mt-1 text-sm text-white/70">{model.description}</p>
+          <li class="panel px-4 py-3">
+            <p class="font-medium text-text-primary">{model.label}</p>
+            <p class="mt-1 text-sm text-text-secondary">{model.description}</p>
           </li>
         ))
       }

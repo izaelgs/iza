@@ -10,20 +10,25 @@ const secondary = allProjects
   .sort((a, b) => a.data.order - b.data.order);
 ---
 
-<section id="projetos" class="mx-auto max-w-5xl px-4 py-16" aria-labelledby="projects-heading">
-  <h2 id="projects-heading" class="mb-8 text-center text-3xl font-bold">Projetos</h2>
+<section
+  id="projetos"
+  class="section-shell section-pad border-t border-border"
+  aria-labelledby="projects-heading"
+>
+  <p class="section-eyebrow">repos</p>
+  <h2 id="projects-heading" class="section-title">Projetos</h2>
 
   <div class="grid gap-4 md:grid-cols-2">
     {
       featured.map((project) => (
-        <article class="flex flex-col rounded-xl border border-accent/40 bg-white/5 p-5 text-left">
-          <h3 class="mb-2 text-xl font-semibold text-accent">{project.data.title}</h3>
-          <p class="mb-4 flex-grow text-sm text-white/75">{project.data.description}</p>
+        <article class="panel-accent flex flex-col p-5 text-left">
+          <h3 class="mb-2 font-mono text-lg font-semibold text-accent">{project.data.title}</h3>
+          <p class="mb-4 flex-grow text-sm leading-relaxed text-text-secondary">
+            {project.data.description}
+          </p>
           <ul class="mb-4 flex flex-wrap gap-2">
             {project.data.tags.map((tag) => (
-              <li class="rounded-full bg-surface px-2 py-0.5 text-xs text-white/70 ring-1 ring-white/10">
-                {tag}
-              </li>
+              <li class="tag-pill">{tag}</li>
             ))}
           </ul>
           <div class="mt-auto flex items-center justify-between gap-4 text-sm">
@@ -32,9 +37,9 @@ const secondary = allProjects
                 href={project.data.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-semibold text-accent hover:underline"
+                class="font-semibold text-accent hover:text-accent-hover"
               >
-                Acessar
+                Acessar →
               </a>
             ) : (
               <span />
@@ -44,10 +49,10 @@ const secondary = allProjects
                 href={project.data.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-white/80 hover:text-accent"
+                class="link-muted font-mono text-xs"
                 aria-label={`Repositório ${project.data.title} no GitHub`}
               >
-                GitHub →
+                git/github
               </a>
             )}
           </div>
@@ -59,17 +64,17 @@ const secondary = allProjects
   {
     secondary.length > 0 && (
       <>
-        <h3 class="mb-4 mt-12 text-center text-xl font-semibold text-white/80">
+        <h3 class="mb-4 mt-14 text-center font-mono text-sm uppercase tracking-widest text-text-muted">
           Outros projetos
         </h3>
-        <div class="grid gap-4 opacity-90 md:grid-cols-3">
+        <div class="grid gap-4 md:grid-cols-3">
           {secondary.map((project) => (
-            <article class="flex flex-col rounded-xl border border-white/15 bg-white/5 p-4 text-left">
-              <h4 class="mb-2 font-semibold">{project.data.title}</h4>
-              <p class="mb-3 flex-grow text-sm text-white/65">{project.data.description}</p>
+            <article class="panel flex flex-col p-4 text-left">
+              <h4 class="mb-2 font-semibold text-text-primary">{project.data.title}</h4>
+              <p class="mb-3 flex-grow text-sm text-text-secondary">{project.data.description}</p>
               <div class="flex items-center justify-between text-sm">
                 {project.data.status === 'discontinued' ? (
-                  <span class="text-white/45">Descontinuado</span>
+                  <span class="font-mono text-xs text-text-muted">deprecated</span>
                 ) : (
                   <span />
                 )}
@@ -78,7 +83,7 @@ const secondary = allProjects
                     href={project.data.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-accent hover:underline"
+                    class="font-mono text-xs text-accent hover:text-accent-hover"
                   >
                     GitHub
                   </a>

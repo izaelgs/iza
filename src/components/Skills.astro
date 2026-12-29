@@ -2,9 +2,14 @@
 import { skillCategories } from '../data/skills';
 ---
 
-<section id="habilidades" class="mx-auto max-w-5xl px-4 py-16" aria-labelledby="skills-heading">
-  <h2 id="skills-heading" class="mb-2 text-center text-3xl font-bold">Habilidades</h2>
-  <p class="mx-auto mb-8 max-w-2xl text-center text-white/70">
+<section
+  id="habilidades"
+  class="section-shell section-pad"
+  aria-labelledby="skills-heading"
+>
+  <p class="section-eyebrow">stack</p>
+  <h2 id="skills-heading" class="section-title">Habilidades</h2>
+  <p class="section-lead">
     Visão geral das tecnologias e domínios em que atuo no dia a dia.
   </p>
 
@@ -23,12 +28,6 @@ import { skillCategories } from '../data/skills';
             aria-selected={index === 0 ? 'true' : 'false'}
             aria-controls={`panel-${cat.id}`}
             data-tab={cat.id}
-            class:list={[
-              'rounded-full px-4 py-2 text-sm font-medium transition',
-              index === 0
-                ? 'bg-accent text-surface'
-                : 'bg-white/10 text-white/80 hover:bg-white/15',
-            ]}
           >
             {cat.label}
           </button>
@@ -44,13 +43,11 @@ import { skillCategories } from '../data/skills';
           aria-labelledby={`tab-${cat.id}`}
           data-panel={cat.id}
           hidden={index !== 0}
-          class="rounded-xl border border-white/10 bg-white/5 p-6"
+          class="panel p-6"
         >
           <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {cat.skills.map((skill) => (
-              <li class="rounded-lg bg-surface/60 px-3 py-4 text-center text-sm font-medium ring-1 ring-white/10">
-                {skill.name}
-              </li>
+              <li class="skill-chip">{skill.name}</li>
             ))}
           </ul>
         </div>
@@ -72,10 +69,6 @@ import { skillCategories } from '../data/skills';
         tabs.forEach((t) => {
           const selected = t.dataset.tab === id;
           t.setAttribute('aria-selected', selected ? 'true' : 'false');
-          t.classList.toggle('bg-accent', selected);
-          t.classList.toggle('text-surface', selected);
-          t.classList.toggle('bg-white/10', !selected);
-          t.classList.toggle('text-white/80', !selected);
         });
 
         panels.forEach((panel) => {

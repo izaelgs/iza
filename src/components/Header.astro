@@ -10,27 +10,22 @@ const navItems = [
 ];
 ---
 
-<header class="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-surface/80 backdrop-blur-md">
-  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+<header class="site-header">
+  <div class="site-header__inner">
     <a
-      href={site.github}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="text-sm font-semibold text-white/90 transition hover:text-accent"
-      aria-label="Perfil no GitHub (abre em nova aba)"
+      href="#inicio"
+      class="wordmark transition hover:text-accent"
+      aria-label={`${site.name} — voltar ao início`}
     >
-      /Izaelgs
+      {site.name}
     </a>
 
     <nav aria-label="Principal">
-      <ul class="flex flex-wrap items-center justify-end gap-1 sm:gap-4">
+      <ul class="flex flex-wrap items-center justify-end gap-0.5 sm:gap-2">
         {
           navItems.map((item) => (
             <li>
-              <a
-                href={item.href}
-                class="rounded-md px-2 py-1 text-sm font-medium text-white/80 transition hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
+              <a href={item.href} class="link-nav">
                 {item.label}
               </a>
             </li>

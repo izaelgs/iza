@@ -13,9 +13,10 @@ const links = [
 ];
 ---
 
-<footer id="contato" class="border-t border-white/10 bg-black/20">
-  <div class="mx-auto grid max-w-5xl gap-8 px-4 py-12 md:grid-cols-2">
+<footer id="contato" class="border-t border-border bg-surface">
+  <div class="section-shell grid gap-10 py-12 md:grid-cols-2 md:py-16">
     <nav aria-label="Redes e contato">
+      <p class="prompt-line mb-4 text-left">contact --list</p>
       <h2 class="sr-only">Contato</h2>
       <ul class="grid grid-cols-2 gap-3 text-sm">
         {
@@ -25,7 +26,7 @@ const links = [
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-white/80 transition hover:text-accent"
+                class="link-muted font-medium"
               >
                 {link.label}
               </a>
@@ -35,15 +36,19 @@ const links = [
       </ul>
     </nav>
 
-    <address class="not-italic text-center text-sm text-white/70 md:text-right">
-      <p>{site.location}</p>
+    <address class="not-italic text-sm text-text-secondary md:text-right">
+      <p class="font-mono text-xs uppercase tracking-wider text-text-muted">{site.name}</p>
+      <p class="mt-3">{site.location}</p>
       <p class="mt-1">
-        <a href={`mailto:${site.email}`} class="hover:text-accent">{site.email}</a>
+        <a href={`mailto:${site.email}`} class="link-muted">{site.email}</a>
       </p>
       <p class="mt-1">
-        <a href={`tel:+${site.whatsapp}`} class="hover:text-accent">{site.whatsappDisplay}</a>
+        <a href={`tel:+${site.whatsapp}`} class="link-muted">{site.whatsappDisplay}</a>
       </p>
-      <p class="mt-4 text-white/50">© {year} {site.name}</p>
+      <p class="mt-6 text-xs text-text-muted">
+        © {year} {site.name}
+      </p>
+      <p class="mt-1 text-xs text-text-muted">{site.legalName}</p>
     </address>
   </div>
 </footer>
