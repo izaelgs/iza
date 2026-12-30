@@ -82,7 +82,7 @@ const pt: UiStrings = {
     contactNavAria: 'Redes e contato',
     contactSr: 'Contato',
     englishProficiency:
-      'Inglês com proficiência profissional para reuniões técnicas, e-mail e documentação.',
+      'Inglês intermediário (equivalente a B1) — reuniões técnicas, e-mail e documentação no dia a dia.',
     localeSwitchLabel: 'Idioma',
     localeSwitchTo: 'English',
   },
@@ -130,7 +130,7 @@ const en: UiStrings = {
     contactNavAria: 'Links and contact',
     contactSr: 'Contact',
     englishProficiency:
-      'English — professional working proficiency for technical meetings, email, and documentation.',
+      'Intermediate English (CEFR B1 equivalent) — technical meetings, email, and day-to-day documentation.',
     localeSwitchLabel: 'Language',
     localeSwitchTo: 'Português',
   },
