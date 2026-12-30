@@ -51,7 +51,7 @@ Domínio customizado `iza.dev.br` em **Domain management**; previews usam `*.net
 
 ### Outros hosts
 
-Publique o conteúdo de `dist/` (CapRover, nginx, etc.). Configure o domínio `iza.dev.br` e certifique-se de que `public/og/default.png` seja substituído por uma imagem 1200×630 quando disponível.
+Publique o conteúdo de `dist/` (CapRover, Coolify, nginx, etc.). Configure o domínio `iza.dev.br` e certifique-se de que `public/og/default.png` seja substituído por uma imagem 1200×630 quando disponível.
 
 ## Branch de refactor
 
