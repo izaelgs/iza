@@ -10,7 +10,17 @@ const siteUrl = process.env.URL || 'https://iza.dev.br';
 // https://astro.build/config
 export default defineConfig({
   site: siteUrl,
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: 'pt',
+        locales: {
+          pt: 'pt-BR',
+          en: 'en',
+        },
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

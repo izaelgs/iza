@@ -61,4 +61,4 @@ Trabalho Astro: `refactor/astro`
 
 - Seções **Sobre** e **Experiência** a partir de [`src/data/experience.stub.yaml`](src/data/experience.stub.yaml)
 - Animações e identidade visual alinhadas à paleta em `legacy/index cores.txt`
-- i18n (PT primário, EN opcional)
+- ~~i18n (PT primário, EN opcional)~~ — entregue: `/` (pt-BR) e `/en/` com detecção na Netlify Edge

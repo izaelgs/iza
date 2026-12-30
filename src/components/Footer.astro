@@ -1,8 +1,20 @@
 ---
 import { site } from '../data/site';
+import { getSiteMeta } from '../i18n/site-meta';
+import { localePath, type Locale } from '../i18n/locale';
+import { getUi } from '../i18n/ui';
 
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getUi(locale);
+const meta = getSiteMeta(locale);
 const year = new Date().getFullYear();
 const whatsappUrl = `https://api.whatsapp.com/send/?phone=${site.whatsapp}&text&type=phone_number&app_absent=0`;
+const otherLocale = locale === 'pt' ? 'en' : 'pt';
+const switchHref = localePath(otherLocale);
 
 const links = [
   { href: site.github, label: 'GitHub' },
@@ -15,9 +27,9 @@ const links = [
 
 <footer id="contato" class="border-t border-border bg-surface">
   <div class="section-shell grid gap-10 py-12 md:grid-cols-2 md:py-16">
-    <nav aria-label="Redes e contato">
+    <nav aria-label={t.footer.contactNavAria}>
       <p class="prompt-line mb-4 text-left">contact --list</p>
-      <h2 class="sr-only">Contato</h2>
+      <h2 class="sr-only">{t.footer.contactSr}</h2>
       <ul class="grid grid-cols-2 gap-3 text-sm">
         {
           links.map((link) => (
@@ -34,6 +46,12 @@ const links = [
           ))
         }
       </ul>
+      <p class="mt-6 text-xs text-text-muted sm:hidden">
+        <span class="font-mono uppercase tracking-wider">{t.footer.localeSwitchLabel}: </span>
+        <a href={switchHref} class="link-muted" data-locale-switch={otherLocale}>
+          {t.footer.localeSwitchTo}
+        </a>
+      </p>
     </nav>
 
     <address class="not-italic text-sm text-text-secondary md:text-right">
@@ -45,16 +63,30 @@ const links = [
       <p class="mt-1">
         <a href={`tel:+${site.whatsapp}`} class="link-muted">{site.whatsappDisplay}</a>
       </p>
+      <p class="mt-4 max-w-md text-xs leading-relaxed text-text-muted md:ml-auto">
+        {t.footer.englishProficiency}
+      </p>
       <p class="mt-6 text-xs text-text-muted">
         © {year} {site.name}
       </p>
       <p class="mt-1 text-xs text-text-muted">{site.legalName}</p>
       <p class="mt-4 max-w-md text-xs leading-relaxed text-text-muted md:ml-auto">
-        {site.billing.footerLine}
+        {meta.billingFooterLine}
       </p>
       <p class="mt-1 max-w-md text-xs text-text-muted md:ml-auto">
-        {site.billing.disclaimer}
+        {meta.billingDisclaimer}
       </p>
     </address>
   </div>
 </footer>
+
+<script is:inline>
+  document.querySelectorAll('footer [data-locale-switch]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var locale = link.getAttribute('data-locale-switch');
+      if (locale) {
+        document.cookie = 'iza_locale=' + locale + ';path=/;max-age=31536000;samesite=lax';
+      }
+    });
+  });
+</script>

@@ -7,3 +7,18 @@
   NODE_VERSION = "20"
   # Tailwind é necessário no build; evita `npm ci --omit=dev` no painel ou em hooks.
   NPM_CONFIG_PRODUCTION = "false"
+
+[[edge_functions]]
+  function = "locale-redirect"
+  path = "/"
+  cache = "manual"
+
+[[edge_functions]]
+  function = "locale-redirect"
+  path = "/en"
+  cache = "manual"
+
+[[edge_functions]]
+  function = "locale-redirect"
+  path = "/en/"
+  cache = "manual"

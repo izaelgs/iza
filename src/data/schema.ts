@@ -1,16 +1,19 @@
-import { careerAnonymous } from './career-anonymous';
-import { skillCategories } from './skills';
+import type { Locale } from '../i18n/locale';
+import { htmlLang } from '../i18n/locale';
+import { getSiteMeta } from '../i18n/site-meta';
+import { getCareerAnonymous } from './career-anonymous';
+import { getSkillCategories } from './skills';
 import { site } from './site';
 
 const organizationId = `${site.url}/#organization`;
 const personId = `${site.url}/#person`;
 const websiteId = `${site.url}/#website`;
 
-export function collectKnowsAbout(): string[] {
-  const fromSkills = skillCategories.flatMap((cat) =>
+export function collectKnowsAbout(locale: Locale): string[] {
+  const fromSkills = getSkillCategories(locale).flatMap((cat) =>
     cat.skills.map((skill) => skill.name),
   );
-  const fromIntegrations = careerAnonymous.integration_capabilities.map(
+  const fromIntegrations = getCareerAnonymous(locale).integration_capabilities.map(
     (item) => item.label,
   );
   return [...new Set([...fromSkills, ...fromIntegrations])];
@@ -19,10 +22,13 @@ export function collectKnowsAbout(): string[] {
 export function buildJsonLdGraph(options: {
   canonicalUrl: string;
   pageTitle: string;
+  locale: Locale;
 }) {
-  const { canonicalUrl, pageTitle } = options;
+  const { canonicalUrl, pageTitle, locale } = options;
+  const meta = getSiteMeta(locale);
+  const inLanguage = htmlLang[locale];
   const profilePageId = `${canonicalUrl}#profilepage`;
-  const knowsAbout = collectKnowsAbout();
+  const knowsAbout = collectKnowsAbout(locale);
 
   return {
     '@context': 'https://schema.org',
@@ -42,7 +48,7 @@ export function buildJsonLdGraph(options: {
         '@id': personId,
         name: site.legalName,
         alternateName: site.name,
-        jobTitle: 'Desenvolvedor Full Stack',
+        jobTitle: meta.jobTitle,
         url: site.url,
         email: site.email,
         telephone: site.whatsappDisplay,
@@ -55,8 +61,8 @@ export function buildJsonLdGraph(options: {
         '@id': websiteId,
         url: site.url,
         name: site.name,
-        description: site.description,
-        inLanguage: 'pt-BR',
+        description: meta.description,
+        inLanguage,
         publisher: { '@id': organizationId },
       },
       {
@@ -64,7 +70,7 @@ export function buildJsonLdGraph(options: {
         '@id': profilePageId,
         url: canonicalUrl,
         name: pageTitle,
-        inLanguage: 'pt-BR',
+        inLanguage,
         isPartOf: { '@id': websiteId },
         about: { '@id': personId },
         mainEntity: { '@id': personId },

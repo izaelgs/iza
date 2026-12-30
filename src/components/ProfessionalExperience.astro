@@ -1,8 +1,16 @@
 ---
-import { careerAnonymous } from '../data/career-anonymous';
+import { getCareerAnonymous } from '../data/career-anonymous';
+import { getUi } from '../i18n/ui';
+import type { Locale } from '../i18n/locale';
 
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getUi(locale);
 const { professional_summary, integration_capabilities, typical_responsibilities, engagement_models } =
-  careerAnonymous;
+  getCareerAnonymous(locale);
 
 const summaryParagraphs = professional_summary
   .trim()
@@ -16,11 +24,10 @@ const summaryParagraphs = professional_summary
   class="section-shell section-pad border-t border-border"
   aria-labelledby="career-heading"
 >
-  <p class="section-eyebrow">trajectory</p>
-  <h2 id="career-heading" class="section-title">Atuação profissional</h2>
+  <p class="section-eyebrow">{t.career.eyebrow}</p>
+  <h2 id="career-heading" class="section-title">{t.career.title}</h2>
   <p class="section-lead text-sm">
-    Por acordo de confidencialidade, não cito nomes de clientes ou marcas. O que aparece
-    aqui são tipos de integração e entrega que assumo no dia a dia.
+    {t.career.lead}
   </p>
 
   <div class="panel mb-12 space-y-4 p-6 sm:p-8">
@@ -33,7 +40,7 @@ const summaryParagraphs = professional_summary
 
   <div class="mb-12">
     <h3 class="prompt-line mb-5 text-left text-base text-text-primary">
-      integrations --capabilities
+      {t.career.integrationsHeading}
     </h3>
     <ul class="grid gap-4 sm:grid-cols-2">
       {
@@ -48,7 +55,9 @@ const summaryParagraphs = professional_summary
   </div>
 
   <div class="mb-12">
-    <h3 class="mb-4 font-sans text-xl font-semibold text-text-primary">Responsabilidades típicas</h3>
+    <h3 class="mb-4 font-sans text-xl font-semibold text-text-primary">
+      {t.career.responsibilitiesTitle}
+    </h3>
     <ul class="grid gap-2 sm:grid-cols-2">
       {
         typical_responsibilities.map((item) => (
@@ -64,7 +73,7 @@ const summaryParagraphs = professional_summary
   </div>
 
   <div>
-    <h3 class="mb-4 font-sans text-xl font-semibold text-text-primary">Modelos de engajamento</h3>
+    <h3 class="mb-4 font-sans text-xl font-semibold text-text-primary">{t.career.engagementTitle}</h3>
     <ul class="grid gap-4 md:grid-cols-2">
       {
         engagement_models.map((model) => (

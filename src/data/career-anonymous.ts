@@ -1,6 +1,8 @@
 import { parse } from 'yaml';
 
-import raw from './career-anonymous.yaml?raw';
+import type { Locale } from '../i18n/locale';
+import rawEn from './career-anonymous.en.yaml?raw';
+import rawPt from './career-anonymous.yaml?raw';
 
 export interface IntegrationCapability {
   id: string;
@@ -21,4 +23,11 @@ export interface CareerAnonymous {
   engagement_models: EngagementModel[];
 }
 
-export const careerAnonymous = parse(raw) as CareerAnonymous;
+const byLocale: Record<Locale, CareerAnonymous> = {
+  pt: parse(rawPt) as CareerAnonymous,
+  en: parse(rawEn) as CareerAnonymous,
+};
+
+export function getCareerAnonymous(locale: Locale): CareerAnonymous {
+  return byLocale[locale];
+}

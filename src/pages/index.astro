@@ -1,26 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SkipLink from '../components/SkipLink.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import ProfessionalExperience from '../components/ProfessionalExperience.astro';
-import Skills from '../components/Skills.astro';
-import Projects from '../components/Projects.astro';
-import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import PortfolioPage from '../components/PortfolioPage.astro';
 ---
 
-<BaseLayout
-  title={`${site.name} | ${site.tagline}`}
-  description={site.description}
->
-  <SkipLink />
-  <Header />
-  <main id="conteudo">
-    <Hero />
-    <ProfessionalExperience />
-    <Skills />
-    <Projects />
-  </main>
-  <Footer />
-</BaseLayout>
+<PortfolioPage locale="pt" />

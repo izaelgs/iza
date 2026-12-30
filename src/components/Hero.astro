@@ -1,6 +1,16 @@
 ---
 import { site } from '../data/site';
+import { getSiteMeta } from '../i18n/site-meta';
+import { getUi } from '../i18n/ui';
+import type { Locale } from '../i18n/locale';
 
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getUi(locale);
+const meta = getSiteMeta(locale);
 const whatsappUrl = `https://api.whatsapp.com/send/?phone=${site.whatsapp}&text&type=phone_number&app_absent=0`;
 ---
 
@@ -8,7 +18,7 @@ const whatsappUrl = `https://api.whatsapp.com/send/?phone=${site.whatsapp}&text&
   <div class="hero__media" aria-hidden="true"></div>
   <div class="hero__overlay" aria-hidden="true"></div>
 
-  <p class="prompt-line mb-4">fullstack · integrations</p>
+  <p class="prompt-line mb-4">{t.hero.prompt}</p>
   <h1
     id="hero-heading"
     class="mb-4 font-display text-5xl font-bold uppercase tracking-[0.12em] text-text-primary sm:text-6xl md:text-7xl"
@@ -16,7 +26,7 @@ const whatsappUrl = `https://api.whatsapp.com/send/?phone=${site.whatsapp}&text&
     {site.name}<span class="hero__cursor" aria-hidden="true">▌</span>
   </h1>
   <p class="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-text-secondary">
-    {site.tagline}
+    {meta.tagline}
   </p>
   <a
     href={whatsappUrl}
@@ -24,6 +34,6 @@ const whatsappUrl = `https://api.whatsapp.com/send/?phone=${site.whatsapp}&text&
     rel="noopener noreferrer"
     class="btn-primary"
   >
-    Fale comigo no WhatsApp
+    {t.hero.cta}
   </a>
 </section>

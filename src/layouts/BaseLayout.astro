@@ -11,37 +11,38 @@ import '@fontsource/outfit/700.css';
 import '../styles/global.css';
 import { buildJsonLdGraph } from '../data/schema';
 import { site } from '../data/site';
+import { alternatePaths, htmlLang, localePath, ogLocale, type Locale } from '../i18n/locale';
 
 interface Props {
-  title?: string;
-  description?: string;
-  canonicalPath?: string;
+  locale: Locale;
+  title: string;
+  description: string;
+  keywords: string;
 }
 
-const {
-  title = `${site.name} | Desenvolvedor Full Stack`,
-  description = site.description,
-  canonicalPath = '/',
-} = Astro.props;
+const { locale, title, description, keywords } = Astro.props;
 
+const canonicalPath = localePath(locale);
 const canonical = new URL(canonicalPath, site.url).href;
 const ogImage = new URL(site.ogImage, site.url).href;
 
-const jsonLd = buildJsonLdGraph({ canonicalUrl: canonical, pageTitle: title });
+const alternates = alternatePaths().map((alt) => ({
+  ...alt,
+  href: new URL(alt.path, site.url).href,
+}));
+
+const jsonLd = buildJsonLdGraph({ canonicalUrl: canonical, pageTitle: title ?? site.name, locale });
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={htmlLang[locale]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta
-      name="keywords"
-      content="desenvolvedor full stack, nest.js, laravel, vue, react, aws, typescript, pagamentos, fiscal"
-    />
+    <meta name="keywords" content={keywords} />
     <meta name="author" content={site.name} />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#050505" />
@@ -52,7 +53,14 @@ const jsonLd = buildJsonLdGraph({ canonicalUrl: canonical, pageTitle: title });
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {
+      alternates
+        .filter((alt) => alt.locale !== locale)
+        .map((alt) => (
+          <meta property="og:locale:alternate" content={ogLocale[alt.locale]} />
+        ))
+    }
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonical} />
@@ -61,6 +69,12 @@ const jsonLd = buildJsonLdGraph({ canonicalUrl: canonical, pageTitle: title });
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="canonical" href={canonical} />
+  {
+    alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))
+  }
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site.url).href} />
     <link
       rel="alternate"
       type="text/plain"
@@ -84,5 +98,25 @@ const jsonLd = buildJsonLdGraph({ canonicalUrl: canonical, pageTitle: title });
   </head>
   <body>
     <slot />
+    {
+      locale === 'pt' && (
+        <script is:inline>
+          (function () {
+            if (location.pathname !== '/' || document.cookie.includes('iza_locale=')) return;
+            var langs = navigator.languages || [navigator.language || ''];
+            var wantsEn = langs.some(function (l) {
+              return String(l).toLowerCase().startsWith('en');
+            });
+            var wantsPt = langs.some(function (l) {
+              return String(l).toLowerCase().startsWith('pt');
+            });
+            if (wantsEn && !wantsPt) {
+              document.cookie = 'iza_locale=en;path=/;max-age=31536000;samesite=lax';
+              location.replace('/en/');
+            }
+          })();
+        </script>
+      )
+    }
   </body>
 </html>

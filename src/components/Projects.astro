@@ -1,5 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
+import { projectDescriptionEn } from '../data/project-descriptions.en';
+import { getUi } from '../i18n/ui';
+import type { Locale } from '../i18n/locale';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getUi(locale);
 
 const allProjects = await getCollection('projects');
 const featured = allProjects
@@ -8,6 +18,13 @@ const featured = allProjects
 const secondary = allProjects
   .filter((p) => !p.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
+
+function descriptionFor(projectId: string, ptDescription: string): string {
+  if (locale === 'en') {
+    return projectDescriptionEn(projectId) ?? ptDescription;
+  }
+  return ptDescription;
+}
 ---
 
 <section
@@ -15,8 +32,8 @@ const secondary = allProjects
   class="section-shell section-pad border-t border-border"
   aria-labelledby="projects-heading"
 >
-  <p class="section-eyebrow">repos</p>
-  <h2 id="projects-heading" class="section-title">Projetos</h2>
+  <p class="section-eyebrow">{t.projects.eyebrow}</p>
+  <h2 id="projects-heading" class="section-title">{t.projects.title}</h2>
 
   <div class="grid gap-4 md:grid-cols-2">
     {
@@ -24,7 +41,7 @@ const secondary = allProjects
         <article class="panel-accent flex flex-col p-5 text-left">
           <h3 class="mb-2 font-mono text-lg font-semibold text-accent">{project.data.title}</h3>
           <p class="mb-4 flex-grow text-sm leading-relaxed text-text-secondary">
-            {project.data.description}
+            {descriptionFor(project.id, project.data.description)}
           </p>
           <ul class="mb-4 flex flex-wrap gap-2">
             {project.data.tags.map((tag) => (
@@ -39,7 +56,7 @@ const secondary = allProjects
                 rel="noopener noreferrer"
                 class="font-semibold text-accent hover:text-accent-hover"
               >
-                Acessar →
+                {t.projects.access}
               </a>
             ) : (
               <span />
@@ -50,7 +67,7 @@ const secondary = allProjects
                 target="_blank"
                 rel="noopener noreferrer"
                 class="link-muted font-mono text-xs"
-                aria-label={`Repositório ${project.data.title} no GitHub`}
+                aria-label={t.projects.githubRepoAria(project.data.title)}
               >
                 git/github
               </a>
@@ -65,16 +82,18 @@ const secondary = allProjects
     secondary.length > 0 && (
       <>
         <h3 class="mb-4 mt-14 text-center font-mono text-sm uppercase tracking-widest text-text-muted">
-          Outros projetos
+          {t.projects.otherTitle}
         </h3>
         <div class="grid gap-4 md:grid-cols-3">
           {secondary.map((project) => (
             <article class="panel flex flex-col p-4 text-left">
               <h4 class="mb-2 font-semibold text-text-primary">{project.data.title}</h4>
-              <p class="mb-3 flex-grow text-sm text-text-secondary">{project.data.description}</p>
+              <p class="mb-3 flex-grow text-sm text-text-secondary">
+                {descriptionFor(project.id, project.data.description)}
+              </p>
               <div class="flex items-center justify-between text-sm">
                 {project.data.status === 'discontinued' ? (
-                  <span class="font-mono text-xs text-text-muted">deprecated</span>
+                  <span class="font-mono text-xs text-text-muted">{t.projects.deprecated}</span>
                 ) : (
                   <span />
                 )}

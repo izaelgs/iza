@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import ProfessionalExperience from './ProfessionalExperience.astro';
+import Projects from './Projects.astro';
+import Skills from './Skills.astro';
+import SkipLink from './SkipLink.astro';
+import { site } from '../data/site';
+import type { Locale } from '../i18n/locale';
+import { getSiteMeta } from '../i18n/site-meta';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const meta = getSiteMeta(locale);
+const title = `${site.name} | ${meta.tagline}`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={meta.description}
+  keywords={meta.keywords}
+>
+  <SkipLink locale={locale} />
+  <Header locale={locale} />
+  <main id="conteudo">
+    <Hero locale={locale} />
+    <ProfessionalExperience locale={locale} />
+    <Skills locale={locale} />
+    <Projects locale={locale} />
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>

@@ -6,7 +6,7 @@ IZAEL GS — desenvolvimento Full Stack com Nest.js, Laravel, Vue e React. Integ
 
 ## Contato
 
-- Site: https://iza.dev.br
+- Site: https://iza.dev.br (português) · https://iza.dev.br/en/ (English)
 - E-mail: izael.dev@gmail.com
 - WhatsApp: +55 (27) 99790-7352
 - Local: Serra - ES

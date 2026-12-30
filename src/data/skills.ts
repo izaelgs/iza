@@ -1,3 +1,5 @@
+import type { Locale } from '../i18n/locale';
+
 export type SkillCategory =
   | 'frontend'
   | 'backend'
@@ -11,7 +13,7 @@ export interface Skill {
   icon?: string;
 }
 
-export const skillCategories: {
+const skillCategoriesPt: {
   id: SkillCategory;
   label: string;
   skills: Skill[];
@@ -86,3 +88,50 @@ export const skillCategories: {
     ],
   },
 ];
+
+const skillCategoriesEn: typeof skillCategoriesPt = [
+  {
+    id: 'frontend',
+    label: 'Frontend',
+    skills: skillCategoriesPt[0].skills,
+  },
+  {
+    id: 'backend',
+    label: 'Backend',
+    skills: skillCategoriesPt[1].skills,
+  },
+  {
+    id: 'devops',
+    label: 'DevOps',
+    skills: skillCategoriesPt[2].skills,
+  },
+  {
+    id: 'testing',
+    label: 'Testing',
+    skills: skillCategoriesPt[3].skills,
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile',
+    skills: skillCategoriesPt[4].skills,
+  },
+  {
+    id: 'dominios',
+    label: 'Integrations',
+    skills: [
+      { name: 'PIX & gateways' },
+      { name: 'TEF & card terminals' },
+      { name: 'Banking APIs' },
+      { name: 'NF-e / NFS-e (Brazil)' },
+      { name: 'WhatsApp APIs' },
+      { name: 'MCP' },
+      { name: 'AI agents' },
+    ],
+  },
+];
+
+export const skillCategories = skillCategoriesPt;
+
+export function getSkillCategories(locale: Locale) {
+  return locale === 'en' ? skillCategoriesEn : skillCategoriesPt;
+}

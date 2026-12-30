@@ -1,5 +1,15 @@
 ---
-import { skillCategories } from '../data/skills';
+import { getSkillCategories } from '../data/skills';
+import { getUi } from '../i18n/ui';
+import type { Locale } from '../i18n/locale';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getUi(locale);
+const skillCategories = getSkillCategories(locale);
 ---
 
 <section
@@ -7,17 +17,17 @@ import { skillCategories } from '../data/skills';
   class="section-shell section-pad"
   aria-labelledby="skills-heading"
 >
-  <p class="section-eyebrow">stack</p>
-  <h2 id="skills-heading" class="section-title">Habilidades</h2>
+  <p class="section-eyebrow">{t.skills.eyebrow}</p>
+  <h2 id="skills-heading" class="section-title">{t.skills.title}</h2>
   <p class="section-lead">
-    Visão geral das tecnologias e domínios em que atuo no dia a dia.
+    {t.skills.lead}
   </p>
 
   <div class="skills-tabs" data-skills-tabs>
     <div
       class="mb-6 flex flex-wrap justify-center gap-2"
       role="tablist"
-      aria-label="Categorias de habilidades"
+      aria-label={t.skills.tablistAria}
     >
       {
         skillCategories.map((cat, index) => (

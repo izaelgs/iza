@@ -1,13 +1,16 @@
 ---
 import { site } from '../data/site';
+import { localePath, type Locale } from '../i18n/locale';
+import { getUi } from '../i18n/ui';
 
-const navItems = [
-  { href: '#inicio', label: 'Início' },
-  { href: '#trajetoria', label: 'Trajetória' },
-  { href: '#habilidades', label: 'Habilidades' },
-  { href: '#projetos', label: 'Projetos' },
-  { href: '#contato', label: 'Contato' },
-];
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getUi(locale);
+const otherLocale = locale === 'pt' ? 'en' : 'pt';
+const switchHref = localePath(otherLocale);
 ---
 
 <header class="site-header">
@@ -15,15 +18,15 @@ const navItems = [
     <a
       href="#inicio"
       class="wordmark transition hover:text-accent"
-      aria-label={`${site.name} — voltar ao início`}
+      aria-label={`${site.name} ${t.navAriaHome}`}
     >
       {site.name}
     </a>
 
-    <nav aria-label="Principal">
+    <nav aria-label={t.navAriaMain} class="flex flex-wrap items-center justify-end gap-3">
       <ul class="flex flex-wrap items-center justify-end gap-0.5 sm:gap-2">
         {
-          navItems.map((item) => (
+          t.nav.map((item) => (
             <li>
               <a href={item.href} class="link-nav">
                 {item.label}
@@ -32,6 +35,26 @@ const navItems = [
           ))
         }
       </ul>
+      <p class="m-0 hidden text-xs text-text-muted sm:block" aria-label={t.footer.localeSwitchLabel}>
+        <a
+          href={switchHref}
+          class="link-muted font-mono tracking-wide"
+          data-locale-switch={otherLocale}
+        >
+          {t.footer.localeSwitchTo}
+        </a>
+      </p>
     </nav>
   </div>
 </header>
+
+<script is:inline>
+  document.querySelectorAll('[data-locale-switch]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var locale = link.getAttribute('data-locale-switch');
+      if (locale) {
+        document.cookie = 'iza_locale=' + locale + ';path=/;max-age=31536000;samesite=lax';
+      }
+    });
+  });
+</script>
