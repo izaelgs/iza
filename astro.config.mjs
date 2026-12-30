@@ -1,4 +1,5 @@
 // @ts-check
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -9,6 +10,7 @@ const siteUrl = process.env.URL || 'https://iza.dev.br';
 // https://astro.build/config
 export default defineConfig({
   site: siteUrl,
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },

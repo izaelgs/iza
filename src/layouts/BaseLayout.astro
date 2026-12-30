@@ -9,6 +9,7 @@ import '@fontsource/jetbrains-mono/600.css';
 import '@fontsource/outfit/600.css';
 import '@fontsource/outfit/700.css';
 import '../styles/global.css';
+import { buildJsonLdGraph } from '../data/schema';
 import { site } from '../data/site';
 
 interface Props {
@@ -26,25 +27,7 @@ const {
 const canonical = new URL(canonicalPath, site.url).href;
 const ogImage = new URL(site.ogImage, site.url).href;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.legalName,
-  alternateName: site.name,
-  jobTitle: 'Desenvolvedor Full Stack',
-  url: site.url,
-  email: `mailto:${site.email}`,
-  sameAs: [site.github, site.linkedin, site.twitter, site.instagram],
-  knowsAbout: [
-    'Nest.js',
-    'Laravel',
-    'Vue',
-    'React',
-    'AWS',
-    'PHP',
-    'TypeScript',
-  ],
-};
+const jsonLd = buildJsonLdGraph({ canonicalUrl: canonical, pageTitle: title });
 ---
 
 <!doctype html>
@@ -68,6 +51,7 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="pt_BR" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -77,6 +61,12 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="/llms.txt"
+      title="LLM-readable site summary"
+    />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

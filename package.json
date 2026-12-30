@@ -12,6 +12,7 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource/ibm-plex-sans": "^6.0.1",
     "@fontsource/jetbrains-mono": "^6.0.1",
     "@fontsource/outfit": "^6.0.0",

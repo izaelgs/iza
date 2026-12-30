@@ -1,0 +1,72 @@
+# IZAEL GS
+
+> Full Stack — Vue, React e Nest.js · pagamentos, PIX e integrações fiscais
+
+IZAEL GS — desenvolvimento Full Stack com Nest.js, Laravel, Vue e React. Integrações de pagamento, PIX, TEF, NFS-e e APIs bancárias.
+
+## Contato
+
+- Site: https://iza.dev.br
+- E-mail: izael.dev@gmail.com
+- WhatsApp: +55 (27) 99790-7352
+- Local: Serra - ES
+
+## Entidade de faturamento
+
+- Nome: IGS Soluções de Software
+- CNPJ: 55.770.783/0001-84
+- Serviços faturados por IGS Soluções de Software · CNPJ 55.770.783/0001-84 · NFS-e de desenvolvimento conforme combinarmos.
+
+## Redes
+
+- GitHub: https://github.com/izaelgs
+- LinkedIn: https://www.linkedin.com/in/izaelgs
+- Instagram: https://www.instagram.com/izael_hs/
+- Twitter/X: https://twitter.com/Izael65
+
+## Habilidades técnicas
+
+### Frontend
+React, Vue, Next.js, Nuxt.js, Vite, Tailwind CSS, TypeScript, jQuery, Electron, Bootstrap
+
+### Backend
+Node.js, Nest.js, Laravel, PHP, TypeScript, Java, Spring
+
+### DevOps
+AWS, Docker, GitHub Actions, Grafana, Nginx, Ubuntu, DigitalOcean, Hetzner, Google Cloud, Coolify, CapRover
+
+### Testes
+Jest, PHPUnit
+
+### Mobile
+React Native
+
+### Integrações (stack)
+PIX e gateways, TEF e maquininhas, APIs bancárias, NF-e / NFS-e, WhatsApp APIs, MCP, Agentes de IA
+
+## Capacidades de integração
+
+- PDV, TEF e maquininhas: Cardápio digital, pedidos, operação em balcão e salão; impressão local e captura de cartão via TEF; adquirentes e POS (Getnet, Stone, Rede, PagBank, Cielo) no balcão e em campo.
+- NFS-e, fiscal e contabilidade: Emissão municipal e federal, PGDAS-D, Integra Contador e rotinas de conformidade; serviços dedicados à nota de serviço e à adaptação à RTC.
+- Pagamentos, PIX e bancos: Cobrança, conciliação e gateways; PIX em checkout, assinatura e venda avulsa; APIs bancárias (Itaú, Bradesco) para boleto, extrato e arquivo de retorno.
+- WhatsApp e mensageria: Envio em fila, templates e webhooks para notificação e atendimento, com persistência e métricas para não perder mensagem no caminho.
+- Apps móveis e painéis administrativos: React Native (iOS/Android), reconhecimento facial e operação em campo; provisionamento seguro de dispositivos; backoffice multi-tenant em Vue/React, release em loja e i18n.
+- MCP e agentes de IA: Servidores Model Context Protocol, ferramentas para IDEs e automação, skills reutilizáveis e tarefas assistidas por LLM sem abrir mão de controle humano.
+- Portais, CRM e mídia: Portais de anúncios, CRM leve e conectores de campanha para captação e follow-up de leads.
+- Acadêmico e templates institucionais: Sites e bases reutilizáveis em contexto de fábrica de software universitária.
+
+## Modelos de engajamento
+
+- Squad remota em vários produtos
+- Freelance ponta a ponta
+- Responsável por um serviço
+- Features mobile e releases de loja
+- Especialista em integrações
+
+## Resumo profissional
+
+Sou desenvolvedor full stack e atuo há anos em produtos B2B e B2C — em squads remotas, times enxutos e contratos freelance. O trabalho gira em torno de APIs e backoffice, integração com adquirentes, bancos e gateways, obrigações fiscais brasileiras, apps móveis, apps desktop voltados ao dispositivo (Electron/Tauri) e provisionamento seguro em campo.
+
+No dia a dia, pego frentes de ponta a ponta: NFS-e e adequação à reforma tributária (RTC), filas e workers em Docker, apps React Native em produção, PDV e terminais presenciais com TEF e maquininhas (Getnet, Stone, Rede, PagBank, Cielo), PIX e cobrança, APIs Itaú e Bradesco, servidores MCP em fluxos com agentes de IA e notificação automatizada via WhatsApp.
+
+Costumo fechar o ciclo — do desenho dos endpoints ao deploy — com TypeScript/Nest.js, Laravel/PHP, Vue e React, PostgreSQL, Redis e filas Bull. Busco código auditável, resiliente e alinhado a regras regulatórias, sem expor dado sensível na camada pública.
